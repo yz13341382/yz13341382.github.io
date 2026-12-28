@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>邱泽煌 · AI 应用 / AI 实施 实习生（2027 届）</title>
+<meta name="description" content="邱泽煌的个人求职网站：广东工贸职业技术学院计算机网络技术专业 2027 届，方向 RAG 应用、Agent 工具调用与 AI 实施。含 RAG 知识库、工具调用 Agent、多厂商对话应用三个项目的真实数据与简历下载。">
+<meta name="theme-color" content="#04101b">
+<script>document.documentElement.className += ' js';</script>
+<meta property="og:title" content="邱泽煌 · AI 应用 / AI 实施 实习生（2027 届）">
+<meta property="og:description" content="RAG 395 页 → 654 条、Recall@5 95%；Agent 12/12 通过、平均 1.25 次调用。深圳，2027 届，可连续实习 6 个月。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd9a0'/%3E%3Cstop offset='.55' stop-color='%237fe3e0'/%3E%3Cstop offset='1' stop-color='%230b2334'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M14 38c6-5 12-5 18 0s12 5 18 0M14 46c6-5 12-5 18 0s12 5 18 0' fill='none' stroke='%230b2334' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="assets/ocean_poster.jpg" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 全屏海洋视频：滚动进度逐帧擦洗（策略 p1 全页擦洗） -->
+<div id="stage" aria-hidden="true">
+  <video id="oceanVideo" muted playsinline preload="auto" poster="assets/ocean_poster.jpg" tabindex="-1">
+    <source src="assets/ocean_scrub.mp4" type="video/mp4">
+  </video>
+  <div class="veil"></div>
+</div>
+
+<!-- 阅读进度细线 -->
+<div id="progressBar" aria-hidden="true"></div>
+
+<!-- 顶部常驻导航 -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="回到首页">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 18c3-2.6 6-2.6 9 0s6 2.6 9 0M6 23c3-2.6 6-2.6 9 0s6 2.6 9 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span>邱泽煌</span>
+  </a>
+  <nav class="links" aria-label="主导航">
+    <a href="#home" class="active">首页</a>
+    <a href="#about">关于我</a>
+    <a href="#works">作品集</a>
+    <a href="#contact">联系方式</a>
+  </nav>
+  <div class="acts">
+    <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="开启背景音乐" title="背景音乐（默认关闭）">
+      <i></i><i></i><i></i><i></i><i></i>
+    </button>
+    <a class="cta" href="assets/简历_邱泽煌_AI应用实施通用版.pdf" download="简历_邱泽煌_AI应用实施通用版.pdf">下载简历</a>
+  </div>
+</header>
+
+<!-- 底部深度计与滚动提示 -->
+<div class="hud" id="hud" aria-hidden="true">
+  <div class="hud-left">
+    <div class="depth"><span id="depthVal">0</span><i>m</i></div>
+    <div class="zone"><b id="zoneName">海平面</b><em id="zoneEn">Sea Level</em></div>
+  </div>
+  <div class="cue" id="cue"><span>向下滚动 · 开始下潜</span><b></b></div>
+</div>
+<div class="ruler" aria-hidden="true"><div class="ticks"></div><div class="marker" id="rulerMark"></div></div>
+
+<main>
+
+  <!-- 一、首页 -->
+  <section class="sec hero" id="home">
+    <div class="wrap">
+      <p class="kicker reveal">AI 应用 / AI 实施 实习生 · 2027 届</p>
+      <h1 class="reveal">邱泽煌</h1>
+      <p class="en-name reveal">Zehuan Qiu</p>
+      <p class="lead reveal">计算机网络技术专业在读。会调大模型 API，能自己写 RAG 与 Agent 的完整链路，也能装系统、配网络、修硬件。</p>
+      <div class="chips reveal">
+        <span>深圳</span><span>2027.06 毕业</span><span>可连续实习 6 个月</span><span>每周到岗 5 天</span><span>尽快到岗</span>
+      </div>
+      <div class="actions reveal">
+        <a class="btn solid" href="assets/简历_邱泽煌_AI应用实施通用版.pdf" download="简历_邱泽煌_AI应用实施通用版.pdf">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          下载简历 PDF
+        </a>
+        <a class="btn ghost" href="#works">查看作品集</a>
+      </div>
+      <p class="hero-note reveal">求职意向：AI 应用 / AI 实施实习生（RAG · Agent · 大模型落地交付）</p>
+    </div>
+  </section>
+
+  <!-- 二、关于我 -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="kicker">01 / 关于我</p>
+        <h2>关于我 <em class="en">About Me</em></h2>
+      </header>
+
+      <div class="about-grid">
+        <aside class="card profile reveal">
+          <h3>基本信息</h3>
+          <dl>
+            <div><dt>届别</dt><dd>2027 届（2027.06 毕业）</dd></div>
+            <div><dt>学校</dt><dd>广东工贸职业技术学院</dd></div>
+            <div><dt>专业</dt><dd>计算机网络技术（2024.09 入学）</dd></div>
+            <div><dt>地点</dt><dd>深圳</dd></div>
+            <div><dt>到岗</dt><dd>可连续实习 6 个月 · 每周 5 天 · 尽快到岗</dd></div>
+            <div><dt>方向</dt><dd>RAG 应用 · Agent 工具调用 · AI 实施交付</dd></div>
+          </dl>
+        </aside>
+
+        <div class="about-main">
+          <p class="bio reveal">评估方案先定「怎么算对」：20 条检索集、12 题 Agent 集都是先写用例再看结果，失败项归因到切分、检索或工具描述。RAG 与 Agent 的取舍都能讲清理由。</p>
+          <article class="card vol reveal">
+            <span class="tag">校义务维修队 · 队员 · 2024.09 — 2025.06</span>
+            <h3>面向非技术用户，把问题讲清楚、把机器修好</h3>
+            <p>服务师生 <b>20+</b> 人次，修复电脑故障 <b>50+</b> 台次（蓝屏 / 驱动 / 系统重装 / 数据备份 / 硬件更换），习惯把排查过程与结果讲明白再交付。</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="skills">
+        <article class="card skill reveal">
+          <span class="no">01</span>
+          <h3>RAG 与知识库</h3>
+          <ul>
+            <li>文档解析与清洗</li><li>按文档结构切分</li><li>bge-m3（1024 维）Embedding</li><li>中文 BM25</li><li>向量检索</li><li>RRF 混合检索</li><li>引用溯源</li>
+          </ul>
+        </article>
+        <article class="card skill reveal">
+          <span class="no">02</span>
+          <h3>Agent 与工具调用</h3>
+          <ul>
+            <li>Function Calling</li><li>工具 Schema 与描述设计</li><li>自实现完整 Agent Loop</li><li>步数上限</li><li>重复调用拦截</li><li>异常降级</li>
+          </ul>
+        </article>
+        <article class="card skill reveal">
+          <span class="no">03</span>
+          <h3>大模型接口与评测</h3>
+          <ul>
+            <li>OpenAI 兼容接口</li><li>Prompt 模板</li><li>流式输出</li><li>多轮上下文管理</li><li>一套代码适配 DeepSeek · 通义千问 · Kimi · 智谱</li><li>自建评测集 · Recall@5 · MRR · 回归复测</li>
+          </ul>
+        </article>
+        <article class="card skill reveal">
+          <span class="no">04</span>
+          <h3>部署与网络</h3>
+          <ul>
+            <li>Windows / Linux 装环境</li><li>.env 与 API Key 配置</li><li>端口与服务排查</li><li>TCP/IP · VLAN</li><li>DHCP / NAT · 单臂路由</li><li>eNSP · ping / tracert 排障</li>
+          </ul>
+        </article>
+      </div>
+      <p class="tools reveal"><span>常用工具</span>Python · Streamlit · Git / GitHub · numpy · eNSP · Linux / Windows</p>
+    </div>
+  </section>
+
+  <!-- 三、作品集 -->
+  <section class="sec" id="works">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="kicker">02 / 作品集</p>
+        <h2>作品集 <em class="en">Selected Works</em></h2>
+        <p class="sec-sub">三个能现场演示的项目；RAG 与 Agent 两个仓库已开源，可对照代码逐条核验。</p>
+      </header>
+
+      <div class="folders reveal" role="navigation" aria-label="作品目录">
+        <a class="folder" href="#work-01" data-goto="#work-01">
+          <span class="no">01</span><strong>RAG 知识库</strong><em>395 页 → 654 条 · Recall@5 95%</em><i>查看项目 ↓</i>
+        </a>
+        <a class="folder" href="#work-02" data-goto="#work-02">
+          <span class="no">02</span><strong>Agent 工具调用</strong><em>4 工具 · 12/12 · 8 轮上限</em><i>查看项目 ↓</i>
+        </a>
+        <a class="folder" href="#work-03" data-goto="#work-03">
+          <span class="no">03</span><strong>多厂商对话应用</strong><em>4 家厂商 · 流式输出</em><i>查看项目 ↓</i>
+        </a>
+      </div>
+
+      <div class="works">
+        <article class="card work reveal" id="work-01">
+          <div class="work-main">
+            <span class="tag">01 · 个人项目 · 2026.09</span>
+            <h3>RAG 私有知识库问答助手</h3>
+            <p>把 395 页 PDF 做成可提问的私有知识库：清洗后按文档结构切成 654 条，建向量与关键词双路索引；答案标注「第 N 条 · 章节 · 证据等级」，可逐条回原文核对。</p>
+            <p class="stack">Python · pypdf · bge-m3（1024 维）· 自实现 BM25 · RRF 混合检索 · DeepSeek API · Streamlit</p>
+            <a class="src" href="https://github.com/yz13341382/rag-pdf" target="_blank" rel="noopener">查看源码 · github.com/yz13341382/rag-pdf ↗</a>
+          </div>
+          <div class="work-side">
+            <div class="metrics">
+              <div><b>395 → 654</b><i>页 → 切分条数</i></div>
+              <div><b>95%</b><i>混合检索 Recall@5</i></div>
+              <div><b>20 条</b><i>人工标注评测集</i></div>
+              <div><b>41 次</b><i>embedding 调用（每批 16 条）</i></div>
+            </div>
+            <ul class="details">
+              <li>切分以成本为锚点回溯标题边界，保证成本 / 收益 / 来源字段不被切断，跨行标题最多回溯 5 行；embedding 失败退避重试，并按返回 index 重排。</li>
+              <li>三路 Recall@5：BM25 85% / 纯向量 95% / 混合 95%；MRR 0.683 / 0.875 / 0.850。</li>
+              <li>混合没跑赢纯向量，MRR 反而更低——两路都命中时 RRF 会把原第一名往后挤；三种模式留成可切换，评测脚本可回归复测。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card work reveal" id="work-02">
+          <div class="work-main">
+            <span class="tag">02 · 个人项目 · 2026.09</span>
+            <h3>工具调用 Agent（模型自主决策）</h3>
+            <p>Agent Loop 自己写：每步把工具清单与上一步结果回传模型，调哪个工具、要不要继续由模型自己决定，流程不写死；接入 4 个工具（计算器 / 当前时间 / 知识库检索 / 读本地文件），单任务最多 8 轮。</p>
+            <p class="stack">Python · OpenAI 兼容接口 · Function Calling · 多步自主循环 · 护栏设计 · Streamlit</p>
+            <a class="src" href="https://github.com/yz13341382/tool-agent" target="_blank" rel="noopener">查看源码 · github.com/yz13341382/tool-agent ↗</a>
+          </div>
+          <div class="work-side">
+            <div class="metrics">
+              <div><b>12/12</b><i>工具选择与执行成功率</i></div>
+              <div><b>1.25</b><i>平均调用次数 / 题</i></div>
+              <div><b>1.92</b><i>平均轮数 / 题</i></div>
+              <div><b>4 个</b><i>接入工具 · 最多 8 轮</i></div>
+            </div>
+            <ul class="details">
+              <li>三道护栏：步数上限 8 轮到顶强制收尾；同工具同参数重复调用拦下；工具报错不外抛，降级成文本回传模型。</li>
+              <li>自建 12 题测试集，含多步任务与「不该调工具」场景。</li>
+              <li>第一版只查工具名，全绿却盖住知识库工具缺依赖的静默失败；补上执行成功率才暴露。</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card work reveal" id="work-03">
+          <div class="work-main">
+            <span class="tag">03 · 2025.06 — 2026.06</span>
+            <h3>多厂商大模型对话应用</h3>
+            <p>用 Streamlit 写的一套对话应用，同一套代码适配 DeepSeek / 通义千问 / Kimi / 智谱，改 base_url 即切换；支持流式输出、会话记忆与在线调参。</p>
+            <p class="stack">Streamlit · OpenAI 兼容接口 · 流式输出 · 会话记忆 · 在线调参</p>
+            <p class="note">功能说明，源码暂未公开。</p>
+          </div>
+          <div class="work-side">
+            <div class="metrics">
+              <div><b>4 家</b><i>厂商接口 · 改 base_url 即切换</i></div>
+              <div><b>1 套</b><i>代码适配全部厂商</i></div>
+            </div>
+            <ul class="details">
+              <li>流式输出逐字返回，会话记忆保留上下文，支持在线调参。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <p class="extra reveal"><span>其他实践</span>小型办公局域网（课程设计）：划分 5 个 VLAN 实现三区互通 · DHCP / NAT · 单臂路由 · eNSP · ping / tracert 排障。</p>
+    </div>
+  </section>
+
+  <!-- 四、联系方式 -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="kicker">03 / 联系方式</p>
+        <h2>联系我 <em class="en">Get in Touch</em></h2>
+      </header>
+      <p class="lead reveal">求职中 · 深圳 · 2027 届 · 可连续实习 6 个月 · 每周到岗 5 天 · 尽快到岗</p>
+
+      <div class="contact-grid">
+        <article class="card contact-card reveal">
+          <span class="tag">GitHub</span>
+          <h3><a href="https://github.com/yz13341382" target="_blank" rel="noopener">github.com/yz13341382 ↗</a></h3>
+          <p>RAG 与 Agent 两个仓库已开源，可对照代码逐条核验；其余项目可现场演示。</p>
+        </article>
+        <article class="card contact-card reveal">
+          <span class="tag">简历</span>
+          <h3><a href="assets/简历_邱泽煌_AI应用实施通用版.pdf" download="简历_邱泽煌_AI应用实施通用版.pdf">下载简历 PDF（AI 应用实施通用版）</a></h3>
+          <p>手机号与邮箱只保留在简历 PDF 内，页面源码不展示。</p>
+        </article>
+      </div>
+      <p class="privacy reveal">本站为纯静态页面：无后端、无统计脚本、无第三方字体；页面源码不包含手机号、个人照片与即时通讯账号。</p>
+      <footer class="foot">© 2026 邱泽煌 · 个人求职网站</footer>
+    </div>
+  </section>
+
+</main>
+
+<audio id="ambient" src="assets/ambient.mp3" loop preload="none"></audio>
+<script src="js/content.js"></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
